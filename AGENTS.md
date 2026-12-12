@@ -131,6 +131,10 @@ PY=/Users/ritchie/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/bin/
 用 `zstd -d` 解压后，`agent/inbox/spliced` 事件里 `role=user` 的文本即用户消息。
 用户问“会话里涉及哪些论文/博客”时，按这里的链接清单去重后逐条核对 `MANIFEST.json`。
 
+仓库里的 `sessions/` 是这份日志的快照（便于其他电脑查看/恢复），
+恢复脚本 `sessions/restore.sh` 会按当前克隆路径算目录名再复制回去。
+快照不会自动更新：需要时重新复制 `session-*/session.v4.jsonl.zstd` 并提交。
+
 ## 9. 当前状态（2026-12-06）
 
 已归档 8 篇：论文 2、博客 3、文章 2、演讲 1，分布在 5 个领域。
