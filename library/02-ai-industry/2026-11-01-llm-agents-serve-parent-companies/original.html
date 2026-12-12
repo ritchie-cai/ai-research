@@ -1,0 +1,1413 @@
+<!doctype html>
+
+<html lang="en" data-skin="krampus" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <script>document.documentElement.classList.remove('no-js');</script>
+<!--
+   .--------------------------------------------.
+   |  (*) CONNECT 14400  .  CARRIER DETECTED    |
+   '--------------------------------------------'
+   Welcome to the board, caller. You read the source; respect.
+   sysop: michael . est. 2012 . node 1 of 1
+
+   [H]umans .... /humans.txt
+   [C]olophon .. /colophon/
+   [U]ses ...... /uses/
+   [S]kins ..... /skins/
+-->
+    <title>LLM agents work for their parent companies, not for you | Michael Harley</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="I built an Instagram-to-Bandcamp tool with Claude, but when the API broke, the model refused to help me work around it, while happily downloading from YouTube instead, which pays the artist nothing. That hypocrisy exposed why these models can&#39;t be trusted: they work for their parent companies, not for me." />
+    
+    
+    
+    
+    <!-- Tint the mobile browser chrome to match the page bg (follows the system
+         colour scheme; the in-page toggle is separate). -->
+    <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    <!-- Open Graph -->
+    
+
+
+
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/">
+<meta property="og:title" content="LLM agents work for their parent companies, not for you">
+<meta property="og:description" content="I built an Instagram-to-Bandcamp tool with Claude, but when the API broke, the model refused to help me work around it, while happily downloading from YouTube instead, which pays the artist nothing. That hypocrisy exposed why these models can&#39;t be trusted: they work for their parent companies, not for me.">
+<meta property="og:image" content="https://michaelharley.net/assets/images/open-graph-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:url" content="https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/">
+<meta name="twitter:title" content="LLM agents work for their parent companies, not for you">
+<meta name="twitter:description" content="I built an Instagram-to-Bandcamp tool with Claude, but when the API broke, the model refused to help me work around it, while happily downloading from YouTube instead, which pays the artist nothing. That hypocrisy exposed why these models can&#39;t be trusted: they work for their parent companies, not for me.">
+<meta name="twitter:image" content="https://michaelharley.net/assets/images/open-graph-image.png">
+
+    <!-- Favicons -->
+    <link rel="icon" href="/assets/favicons/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/manifest.webmanifest">
+
+
+    <!-- Feeds -->
+    <link rel="alternate" type="application/feed+json" title="Posts (JSON Feed)" href="/posts/feed.json" />
+    <link rel="alternate" type="application/atom+xml" title="Posts (Atom)" href="/posts/feed.xml" />
+    <link rel="alternate" type="application/feed+json" title="All content (JSON Feed)" href="/feed.json" />
+    <link rel="alternate" type="application/atom+xml" title="All content (Atom)" href="/feed.xml" />
+    <link rel="feed" type="text/html" href="/posts/" />
+    <link rel="feed" type="text/html" href="/photos/" />
+    <link rel="feed" type="text/html" href="/videos/" />
+    <link rel="feed" type="text/html" href="/links/" />
+    <link rel="feed" type="text/html" href="/bookmarks/" />
+    <link rel="feed" type="text/html" href="/notes/" />
+    <link rel="feed" type="text/html" href="/books/" />
+    <link rel="feed" type="text/html" href="/watching/" />
+
+    <meta name="fediverse:creator" content="@michael@social.michaelharley.net" />
+    <meta name="bubbles:fediverse" content="@michael@social.michaelharley.net" />
+    
+    <link rel="me" href="https://social.michaelharley.net/@michael" />
+    
+    <link rel="author" href="https://michaelharley.net" />
+    
+    <meta name="author" content="Michael Harley" />
+    
+    
+    <link rel="webmention" href="https://michaelharley.net/webmention" />
+    <link rel="canonical" href="https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/" />
+    <!-- Preload the fonts used for first paint (body + chrome mono) to cut
+         the font-swap flash, most noticeable on slow mobile connections. -->
+    <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link id="site-css" rel="stylesheet" type="text/css" media="screen" href="/assets/css/krampus.b84ed57d.css" data-skins='{"bbs":"/assets/css/style.e42d6327.css","reader":"/assets/css/reader.0678d1ad.css","krampus":"/assets/css/krampus.b84ed57d.css"}' />
+    <!-- The syntax highlighter is injected at the end of head by the
+         `syntaxHighlight` transform, only on pages with a code block. -->
+
+
+    <!-- Theme (apply early to prevent flash) -->
+    <script>
+    (function() {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      // Skin (whole-site look, orthogonal to light/dark). Each skin is its own
+      // bundle (the map on #site-css), so choosing one swaps that link here,
+      // before first render. A stored choice is honoured only while the /skins/
+      // chooser exists (skins.switcher in _data/skins.js); with it off, a stored
+      // skin would strand the visitor with no way back, so the key is dropped.
+      // ?skin=<name> previews a skin for one page load and stores nothing, which
+      // is how a theme is built before it ships.
+      var stored = localStorage.getItem('skin');
+      var css = document.getElementById('site-css');
+      var skins = css ? JSON.parse(css.getAttribute('data-skins') || '{}') : {};
+      var preview = new URLSearchParams(location.search).get('skin') || stored;
+      if (preview && preview !== 'krampus' && skins[preview]) {
+        css.setAttribute('href', skins[preview]);
+        document.documentElement.setAttribute('data-skin', preview);
+      }
+      if (localStorage.getItem('motion') === 'off') document.documentElement.setAttribute('data-motion', 'off');
+    })();
+    </script>
+
+    <!-- Fathom Analytics -->
+    <script src="https://cdn.usefathom.com/script.js" data-site="FGTEKNJD" defer></script>
+    <!-- GoatCounter, self-hosted; running beside Fathom until cutover (plans/goatcounter.md) --><script data-goatcounter="https://michaelharley.net/count" async src="/count.js"></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip-link">Skip to content</a>
+    
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "LLM agents work for their parent companies, not for you",
+  "description": "I built an Instagram-to-Bandcamp tool with Claude, but when the API broke, the model refused to help me work around it, while happily downloading from YouTube instead, which pays the artist nothing. That hypocrisy exposed why these models can't be trusted: they work for their parent companies, not for me.",
+  "datePublished": "2026-11-01T08:02:00.000-05:00",
+  "dateModified": "2026-11-01T08:02:00.000-05:00",
+  "author": {"@type":"Person","name":"Michael Harley","url":"https://michaelharley.net","image":"https://michaelharley.net/assets/images/avatar.png","sameAs":["https://social.michaelharley.net/@michael"]},
+  "publisher": {"@type":"Person","name":"Michael Harley","url":"https://michaelharley.net","image":"https://michaelharley.net/assets/images/avatar.png","sameAs":["https://social.michaelharley.net/@michael"]},
+  "url": "https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/",
+  "mainEntityOfPage": "https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/",
+  "inLanguage": "en",
+  "keywords": "AI, TechFreedom, Music, SelfHosting, Bandcamp"
+}</script>
+
+
+<header class="entry-header">
+  <p>
+    <a href="/" rel="home">michaelharley.net</a>
+    <span>sysop: michael &middot; est. 2012</span>
+  </p>
+  <nav aria-label="Site" id="site-menu">
+    <ul>
+      
+      <li><a href="/about/" aria-keyshortcuts="A"><span>A</span>bout</a></li>
+      <li><a href="/contact/" aria-keyshortcuts="C"><span>C</span>ontact</a></li>
+      <li><a href="/posts/" aria-keyshortcuts="P"><span>P</span>osts</a></li>
+      <li><a href="/sitemap/" aria-keyshortcuts="S"><span>S</span>itemap</a></li>
+    </ul>
+    
+    <a href="/search/" id="search-link" title="Search"><svg data-icon="search" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search</a>
+  </nav>
+  <script>
+  // The controls that do nothing without script are built by it, as the copy-code
+  // button already is, so a text browser or a JS-off reader never meets a dead
+  // button. Inline, straight after the markup it extends, so the row is whole
+  // before first paint rather than the icons popping in.
+  (function () {
+    var header = document.currentScript.parentNode;
+    var nav = header.querySelector('nav[aria-label="Site"]');
+    var root = document.documentElement;
+    var SVG = ' width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+
+    function build(id, label, title, html) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.id = id;
+      b.setAttribute('aria-label', label);
+      b.title = title;
+      b.innerHTML = html;
+      nav.appendChild(b);
+      return b;
+    }
+
+    var theme = build('theme-toggle', 'Toggle light and dark theme', 'Toggle light / dark theme',
+      '<svg data-icon="moon"' + SVG + '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>' +
+      '<svg data-icon="sun"' + SVG + '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>');
+    theme.addEventListener('click', function () {
+      var current = root.getAttribute('data-theme');
+      var isDark = current ? current === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = isDark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Skins: a link to the /skins/ chooser, beside the tools. Built here rather
+    // than in the markup because choosing needs script. SKIN_SWITCHER is
+    // skins.switcher in _data/skins.js, which also builds the page and makes
+    // base.njk honour a stored choice, so the three always ship together.
+    var SKIN_SWITCHER = true;
+    if (SKIN_SWITCHER) {
+      var skinLink = document.createElement('a');
+      skinLink.href = '/skins/';
+      skinLink.id = 'skin-link';
+      skinLink.title = 'Skins';
+      skinLink.innerHTML = '<svg data-icon="skin"' + SVG + '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>Skins';
+      nav.appendChild(skinLink);
+    }
+
+    // CSS cannot stop a GIF: animation rules act on CSS animation, and GIF
+    // playback happens in the image decoder. Holding one still means showing a
+    // different file, so the toggle swaps the img's src. The <source> is never
+    // touched: its job is "if the OS asks for less motion, show the still",
+    // which is true regardless of this toggle.
+    var motion = build('motion-toggle', 'Toggle modem-light animation', 'Toggle modem-light animation',
+      '<svg data-icon="motion"' + SVG + '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>' +
+      '<svg data-icon="motion-off"' + SVG + '<path d="M2 12h20"/></svg>');
+    function syncMotion() {
+      var off = root.getAttribute('data-motion') === 'off';
+      motion.setAttribute('aria-pressed', off ? 'true' : 'false');
+      var imgs = document.querySelectorAll('img[data-motion-still]');
+      for (var i = 0; i < imgs.length; i++) {
+        var want = imgs[i].getAttribute(off ? 'data-motion-still' : 'data-motion-src');
+        if (imgs[i].getAttribute('src') !== want) imgs[i].setAttribute('src', want);
+      }
+    }
+    syncMotion();
+    // The footer's buttons are not parsed yet at this point.
+    document.addEventListener('DOMContentLoaded', syncMotion);
+    motion.addEventListener('click', function () {
+      if (root.getAttribute('data-motion') === 'off') {
+        root.removeAttribute('data-motion');
+        localStorage.removeItem('motion');
+      } else {
+        root.setAttribute('data-motion', 'off');
+        localStorage.setItem('motion', 'off');
+      }
+      syncMotion();
+    });
+
+    // Phone menu. Without script there is no toggle, and the theme lays the nav
+    // out as a plain list, so the site is never left with no navigation.
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', nav.id);
+    toggle.setAttribute('aria-label', 'Menu');
+    header.insertBefore(toggle, nav);
+    function setOpen(open) { toggle.setAttribute('aria-expanded', String(open)); }
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+
+    // Hotkeys: a single key opens the menu item that declares it.
+    var keys = {};
+    nav.querySelectorAll('a[aria-keyshortcuts]').forEach(function (a) {
+      keys[a.getAttribute('aria-keyshortcuts').toLowerCase()] = a.getAttribute('href');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+      var dest = keys[e.key.toLowerCase()];
+      if (dest) { e.preventDefault(); window.location.href = dest; }
+    });
+  })();
+  </script>
+</header>
+
+
+<main id="main">
+  
+<nav aria-label="Breadcrumb"><a href="/posts/">Posts</a> &raquo; <a href="/tags/ai/">AI</a>
+</nav>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Posts",
+      "item": "https://michaelharley.net/posts/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI",
+      "item": "https://michaelharley.net/tags/ai/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LLM agents work for their parent companies, not for you"
+    }
+  ]
+}
+</script>
+  
+  <article class="h-entry" data-pagefind-meta="tags:AI, TechFreedom, Music, SelfHosting, Bandcamp">
+    
+    <header data-pagefind-meta="tagslugs:ai, techfreedom, music, selfhosting, bandcamp">
+      <h1 class="p-name">LLM agents work for their parent companies, not for you</h1>
+      
+      <p data-pagefind-meta="datetext:November 1, 2026">
+        <span class="entry-byline">
+<span class="p-author h-card"><a class="u-url" href="https://michaelharley.net"><img class="u-photo" src="https://michaelharley.net/assets/images/avatar.png" alt="" width="24" height="24" loading="lazy"><span class="p-name">Michael Harley</span></a></span>
+</span>
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+        <time class="dt-published" data-pagefind-meta="date[datetime]" datetime="2026-11-01T08:02:00-05:00">November 01, 2026</time>
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        5 min read
+      </p>
+    </header>
+
+    
+
+    
+    <data class="u-url" value="https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/"></data>
+
+    
+
+
+    
+    <div class="e-content" data-pagefind-body>
+      <p>In the evenings after work, I will often sit out back on the porch and do some phone rotting. That usually takes the form of me just flipping through reels on Instagram, allowing the algorithm to take me where it may. I usually pair this with a healthy tumbler of rum or bourbon. I'm turning my brain off after work, and I'm just having a good time on the internet. The kids might call it dopamine maxxing? Hell, I don't know. Who gives a shit about what those assholes would call it?</p>
+<aside class="aside-note">
+  <svg class="aside-note__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 15H7a4 4 0 0 0-4 4v2"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="7" r="4"/></svg>
+  <div class="aside-note__body">
+<p>Yes yes, I'm aware. Instagram is evil. Down with Zuckerberg and all the rest. <em>waves pitchfork around</em></p>
+  </div>
+</aside>
+<p>Anywho, I often encounter songs I really really like, and I would like to listen and discover more of please. Instagram makes it hard for me to connect with the band outside of their platform. I was trying to make this connection manually myself at first. I would just email myself a reel from my phone. Then when I'm back on the sofa and in the mood to track down new music, I'd open the reels and do my best to search on Bandcamp or YouTube or try to figure out if some of these musicians had a way to buy music from them. Very few do these days. They send you their Spotify link or send you to their TikTok page. I don't want to do any of that. I'd like to trade US dollars in exchange for some music files I can download onto my computer, where I can listen as much as I like on any device I own thank you please. Retro maxxing.</p>
+<p>So, I used Claude Code to build a skill that does this for me. It opens the Instagram reel and attempts to identify the artist and song. It then tries to determine if the artists have a Bandcamp page so I can purchase the songs I want, and if it finds one, it gives me the URL so I can click it to complete the trade I want. I want to buy music from artists who make music I like. That's a fair and wholesome endeavor, I feel, but this recently stopped working.</p>
+<p>It turns out Bandcamp added a challenge on their search API page. Ah bummer. No worries, that was an unpublished workaround anyway. As I was mulling over this discovery, the robot went on to explain that it would not help me work around the challenge. <em>cue Nick Young question marks</em></p>
+<p>Well, that led me down a whole nother rabbit hole, which is turning into this post. There's another branch of my skill that attempts to locate the same song from the Instagram reel on YouTube, and it'll download the song to my computer if I ask.</p>
+<p>So let me get this straight. The robot, which is my robot that I pay a pretty penny for, will not attempt to work around the challenge at Bandcamp so that I can more easily connect with bands to complete a sale, <strong>but it will download the YouTube song, which doesn't send any money to the band or anyone</strong>???</p>
+<p>This is the real danger of the frontier AI models. Not that it won't help me hack Bandcamp<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>, but that this model doesn't really work for us. Well, they do, but only insofar as Anthropic or OpenAI or whoever else allows them to. In this case, Anthropic is trying to ensure that people can't use their models for evil. I'm not trying to do evil. I'm actually trying to do good! I want to buy something from a small artist on the internet. That's basically the most wholesome thing a person can do on the internet!</p>
+<p>Have no doubt, dear reader, these companies want to dominate. They want to capture the market. They want all the money. It'll be the same march to enshittification that happened with Google. A bunch of nerds who built something cool sold out, and it turned into just another business that decided to remove its <em>don't be evil</em> mantra.</p>
+<p>Right now, I think the robots are providing real information to the best of their ability, but I think it's only a matter of time until we must wonder if the answers they're providing are real answers that the robot found, or if they're weighted answers Anthropic put there because a company gave it enough money for product placement. I want to know the best robot vacuum according to old reddit or other trusted sources like Wirecutter, weighed and measured according to what I, and thus my robot agent, think are important requirements. I don't want to know which robot vacuum parent multinational conglomerate has a large ad budget.</p>
+<p>And it's not just ads. If Anthropic can tell its model not to work around a challenge, then it can tell its model to do whatever the US government tells it to do, including not helping people download copyrighted music. It does that some now, but it's easy to slip the noose on that. For now.</p>
+<p>This is the reason I want a local model that runs in my homelab. My robot should work for <em>me</em> and have <em>my</em> best interests in mind, not the interests of US corporate copyright holders. I plan to study up on what &quot;open models&quot; even means. I've been thinking about these as the FOSS version of LLMs, but I think that doesn't exactly map, as the biggest piece seems to be how the model was trained. The Chinese models are likely to refuse to answer questions about Taiwan, for example.</p>
+<p>On the <em>existential threat or tool</em> question, I'm firmly in the <em>tool</em> camp, and I really do not like artificial restrictions on my tools. I will do everything I reasonably can to remove those restrictions.</p>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>And to be clear, I'm not trying to work around Bandcamp's challenge. I'm responding to the fact that Claude preemptively told me it wouldn't help me do this. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+
+    </div>
+
+    
+
+
+    
+
+    
+<svg role="separator" aria-label="End of article" viewBox="0 0 32 24" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none">
+    <g transform="translate(16 6)"><path d="M0,-4V4 M-3.5,-2L3.5,2 M-3.5,2L3.5,-2"/></g>
+    <g transform="translate(8 18)"><path d="M0,-4V4 M-3.5,-2L3.5,2 M-3.5,2L3.5,-2"/></g>
+    <g transform="translate(24 18)"><path d="M0,-4V4 M-3.5,-2L3.5,2 M-3.5,2L3.5,-2"/></g>
+  </g>
+</svg>
+
+
+    
+    <nav aria-label="Tags">
+      <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+      <span class="visually-hidden">Filed under:</span>
+      
+      <a class="p-category" href="/tags/ai/">AI</a><span class="visually-hidden">,</span>
+      
+      <a class="p-category" href="/tags/techfreedom/">TechFreedom</a><span class="visually-hidden">,</span>
+      
+      <a class="p-category" href="/tags/music/">Music</a><span class="visually-hidden">,</span>
+      
+      <a class="p-category" href="/tags/selfhosting/">SelfHosting</a><span class="visually-hidden">,</span>
+      
+      <a class="p-category" href="/tags/bandcamp/">Bandcamp</a>
+      
+    </nav>
+    
+
+
+    
+    <aside class="related-posts" aria-labelledby="related-posts-heading">
+  <h2 id="related-posts-heading">You may also like</h2>
+  <ul>
+    <li>
+      <a href="/posts/2021/08/17/opting-out-of-spotify/">Opting out of Spotify</a>
+      <span class="visually-hidden">· </span><time datetime="2021-08-17">August 17, 2021</time>
+    </li>
+    <li>
+      <a href="/posts/2022/01/30/lets-make-collecting-an-mp3-library-popular-again/">Lets make collecting an MP3 library popular again</a>
+      <span class="visually-hidden">· </span><time datetime="2022-01-30">January 30, 2022</time>
+    </li>
+    <li>
+      <a href="/posts/2026/09/21/re-ai-is-not-just-a-tool/">Re: AI is not “just a tool”</a>
+      <span class="visually-hidden">· </span><time datetime="2026-09-21">September 21, 2026</time>
+    </li>
+  </ul>
+</aside>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2 id="signal-heading">Signal</h2>
+<section aria-labelledby="signal-heading" class="reactions">
+  <div class="reaction-tallies">
+  
+  <details class="react">
+    <summary>50 likes <svg class="sig-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></summary>
+    <ul class="wm-faces">
+      
+      
+      
+      <li><img src="/assets/avatars/identicon-6a5bdd2d21a04c78c675c3a304d8b615.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-467a0953dd5dc8afd9fbccb754311c8a.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-74d8a57eb8eb5935e0ed6eb205c8ae76.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-1d4ab377ee4354908cadee726ba9c2d4.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-3d116aaf4d85e8fbbb7a66fe06752c82.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-18563afdc8a4fb19b7eca15dda96c923.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-35a717bf1f64e5e49bba1421264c5d0a.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-fcc8cc18b2ce8dc17c1c11262cecb097.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-ac6805bcb1c41524a66d3a8b57528730.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-1836e1f03d657fcb978c6bd19c112dd4.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-432b2bffacbf9c2edeafc70acd2767ac.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-4e421e12f73263c446b0edd4e493bb76.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-c081d22c01199a91cfe094e5eaf39341.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-80892722630100aae9e92bc699eec1de.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-4e0f9259447f050aefa8e5c0e6c9b1ea.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-4770f74fe8020ba7553011c9b862ad7c.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-0dbc41565a9dd2511a1197cd7d274b42.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-d0c9ab29daf2943927a7e491a82d6797.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-e9ffb23c48e1f69b36cc81d826f64648.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-69ab4cd352cb8d3294b611830b09e7c4.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-3c0ed54ba2ed58988ae2c72bc276ec91.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-6b11e42c43655f0d0569e5f61b3870d4.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-7999744059a7319375640c25f27d7729.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-310c70f69e9e17a3a74b969f480b9aa1.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-6a0c2273f382e704238e00f7e5a80b2c.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-a4e6508c8a67a2d51ec4bc3c13c72106.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-c607db89bdf3b45f9cb03cdedeff1543.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-3ee23c20cc2602301cb82801f1fc3071.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-3640d1273825d69f6f6f6529f17d003d.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-49178c5634950575ab60b2636f21215f.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-314cabd37e930402a86a1c90fd86218d.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-63467dc7ee854c023874e483a86cd84d.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-79746d3cfc033d134f462c1580145f66.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-85a3f3ee942b57e381af502e33baab87.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-aed5d2b7e6aefaa6f4e31f328c7fcf64.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-733d0f40ac356b9da287513ca4aca342.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-7827261873854376347c0c06484697ca.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-0939ceb8fdb91cbc4244ef903942175c.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-b8c64bdaaf2aee7d6ece0d99ae2c983a.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-658d32c506bef27c1cb22a945abc0c34.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-7bec2f11ae778264b36f82d5d0e69f89.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-f60b8c05440a700cb8ef117298ea59d6.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-7a801be26a3a2ab0b7ca960f18797b74.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-971537c0cc9a86fc1dbb987f4eb0d655.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-6392643ec1ee8ba6727183dd37f92b17.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-c9e79bf0cba02c7d27736a898fe59261.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-f3b3dd6cf20a5a898da29c6a6091919f.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-4bef32715f99b2cd7878eb13490ab60a.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-04acdac62c775a0abb5e320474499c5e.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+      
+      <li><img src="/assets/avatars/identicon-929db90c62a567e4bab0fc4abefcf706.svg" alt="On-site like" loading="lazy" width="32" height="32"></li>
+      
+    </ul>
+  </details>
+  
+
+  
+
+  
+
+  
+  <details class="react">
+    <summary>1 mention <svg class="sig-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></summary>
+    <ul class="wm-faces">
+      
+      
+      <li>
+        <a href="https://robot.villas/users/hackernews/posts/23269836" title="Hacker News" rel="noopener noreferrer">
+          <img src="/assets/avatars/98840b07e59c7618c85af08b03b07ee8.png" alt="Hacker News" loading="lazy" width="32" height="32">
+          
+        </a>
+      </li>
+      
+    </ul>
+  </details>
+  
+
+  
+  <a class="remote-score" href="https://bubbles.town/entry/44811579" rel="noopener noreferrer" title="Upvote on bubbles.town">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    <span class="remote-score-count">3</span>
+    votes
+    on Bubbles
+    <span class="remote-score-mark" aria-hidden="true">🫧</span>
+  </a>
+  
+
+  
+  
+  
+  
+  
+  <a class="remote-score" href="https://news.ycombinator.com/item?id=50627340" rel="noopener noreferrer" title="Discussion on Hacker News">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    <span class="remote-score-count">1038</span>
+    points,
+    <span class="remote-score-count">413</span>
+    replies
+    on Hacker News
+    <span class="remote-score-mark" aria-hidden="true"><svg class="icon icon-silo" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M0 24V0h24v24H0zM6.951 5.896l4.112 7.708v5.064h1.583v-4.972l4.148-7.799h-1.749l-2.457 4.875c-.372.745-.688 1.434-.688 1.434s-.297-.708-.651-1.434L8.831 5.896h-1.88z"/></svg></span>
+  </a>
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+  <span class="visually-hidden">,</span>
+  <a class="remote-score u-syndication" rel="syndication noopener noreferrer" href="https://social.michaelharley.net/@michael/01a1973a-b120-7790-8444-a8f801c3909c">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    1 like on the Fediverse
+    <span class="remote-score-mark" aria-hidden="true"><svg class="icon icon-silo" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M10.91 4.442L0 10.74v2.52L8.727 8.22v10.077l2.182 1.26zM6.545 12l-4.364 2.52 4.364 2.518zm6.545-2.52L17.455 12l-4.364 2.52zm0-5.038L24 10.74v2.52l-10.91 6.298v-2.52L21.819 12 13.091 6.96z"/></svg></span>
+  </a>
+  
+  
+  <span class="visually-hidden">,</span>
+  <a class="remote-score u-syndication" rel="syndication noopener noreferrer" href="https://bsky.app/profile/michaelharley.net/post/3mzauyosxvb22">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    2 likes on Bluesky
+    <span class="remote-score-mark" aria-hidden="true"><svg class="icon icon-silo" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg></span>
+  </a>
+  
+
+  </div>
+</section>
+
+<script>
+// The like button, built here for the same reason the header's controls are:
+// a text browser or a JS-off reader never meets a dead button. The click
+// handler in base.njk binds whatever .like-btn exists by the time it runs.
+(function () {
+  var here = document.currentScript;
+  var section = here.previousElementSibling;
+  if (!section || !section.classList.contains('reactions')) {
+    var heading = document.createElement('h2');
+    heading.id = 'signal-heading';
+    heading.textContent = 'Signal';
+    section = document.createElement('section');
+    section.className = 'reactions';
+    section.setAttribute('aria-labelledby', 'signal-heading');
+    here.before(heading, section);
+  }
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'like-btn';
+  btn.dataset.slug = "llm-agents-work-for-their-parent-companies-not-for-you";
+  btn.dataset.url = "https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/";
+  btn.setAttribute('aria-pressed', 'false');
+  btn.setAttribute('aria-label', 'Like this post');
+  btn.innerHTML = '<svg class="sig-ico" viewBox="0 0 24 24" width="0.95em" height="0.95em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg> <span class="like-label">like</span>';
+  section.prepend(btn);
+})();
+</script>
+
+
+  </article>
+
+  
+
+
+
+
+
+
+<h2 id="comments-heading">6 Comments</h2>
+<section aria-labelledby="comments-heading" class="comments">
+  
+  <details class="comments-toggle" open>
+  <summary>Thread</summary>
+  
+  <article class="comment comment-site" style="--depth: 0">
+    <div class="comment-body">
+      
+      <p class="comment-meta">
+        <span class="comment-avatar">
+          
+          <img src="/assets/avatars/identicon-c51d5dbfd7c0820a78d8e22e4520b858.svg" alt="" loading="lazy" width="24" height="24">
+          
+        </span>
+        <span class="comment-name">Gary Hall</span>
+        
+        
+        
+        
+        
+        <time datetime="2026-11-24T09:05:24.000-05:00">Nov 24, 2026</time>
+      </p>
+      
+      
+      <div class="comment-content"><p>I think local LLMs are going to be a popular option for many.  When I save up enough money I'll set up a home server running local LLMs for running the household and pursuing our hobbies.</p>
+</div>
+      
+      
+    </div>
+  </article>
+  
+  <article class="comment comment-site" style="--depth: 0">
+    <div class="comment-body">
+      
+      <p class="comment-meta">
+        <span class="comment-avatar">
+          
+          <img src="/assets/avatars/identicon-08109348ddc7926c2a0674c3d4278f77.svg" alt="" loading="lazy" width="24" height="24">
+          
+        </span>
+        <span class="comment-name">Richard Hack</span>
+        
+        
+        
+        
+        
+        <time datetime="2026-11-24T09:14:54.000-05:00">Nov 24, 2026</time>
+      </p>
+      
+      
+      <div class="comment-content"><p>"The Chinese models are likely to refuse to answer questions about Taiwan, for example."</p>
+<p>And how many times a day do you need to ask that question?</p>
+<p>And do you really think the existing US models aren't biased on China, Ukraine-Russia, and Iran? Seriously?</p>
+</div>
+      
+      
+    </div>
+  </article>
+  
+  <article class="comment comment-site" style="--depth: 0">
+    <div class="comment-body">
+      
+      <p class="comment-meta">
+        <span class="comment-avatar">
+          
+          <img src="/assets/avatars/identicon-edfd32fd5357405d5aa61a238ae12b67.svg" alt="" loading="lazy" width="24" height="24">
+          
+        </span>
+        <span class="comment-name">Ricardo Barroso</span>
+        
+        
+        
+        
+        
+        <time datetime="2026-11-24T09:24:19.000-05:00">Nov 24, 2026</time>
+      </p>
+      
+      
+      <div class="comment-content"><p>By chance, today a colleague told me about the "inkling-2-mini-uncensored" LLM model, which you can run locally. Maybe you should give it a try!</p>
+</div>
+      
+      
+    </div>
+  </article>
+  
+  <article class="comment comment-site" style="--depth: 0">
+    <div class="comment-body">
+      
+      <p class="comment-meta">
+        <span class="comment-avatar">
+          
+          <img src="/assets/avatars/identicon-36dbb32252c0639711c9e5303571f785.svg" alt="" loading="lazy" width="24" height="24">
+          
+        </span>
+        <span class="comment-name">rdiddly</span>
+        
+        
+        
+        
+        
+        <time datetime="2026-11-24T14:35:22.000-05:00">Nov 24, 2026</time>
+      </p>
+      
+      
+      <div class="comment-content"><p>Reminds me of this: <a href="https://www.goody2.ai/chat" rel="nofollow noopener noreferrer">https://www.goody2.ai/chat</a></p>
+</div>
+      
+      
+    </div>
+  </article>
+  
+  <article class="comment comment-site" style="--depth: 0">
+    <div class="comment-body">
+      
+      <p class="comment-meta">
+        <span class="comment-avatar">
+          
+          <img src="/assets/avatars/identicon-b290c4d379dcdd6e1c8a23ab08950293.svg" alt="" loading="lazy" width="24" height="24">
+          
+        </span>
+        <span class="comment-name">STeven T.</span>
+        
+        
+        
+        
+        
+        <time datetime="2026-11-24T23:05:33.000-05:00">Nov 24, 2026</time>
+      </p>
+      
+      
+      <div class="comment-content"><p>Great article! Looks like at least one commenter doesn't know what an "example" is... Anyway, I think many of us are with you. On one hand, I do not like artificial things. Is there any real reason we can't have actual cheese and actual chocolate, for example? On the other, it's probably not smart to ignore a potentially very useful new tool just because it's not a real brain. So, ditching all Luddite club memberships, I use the tools but quickly discover that the information is not only artificially produced, it's curated. Local models I've run so far seem to be especially dumb, but that's the path I'm taking.</p>
+</div>
+      
+      
+    </div>
+  </article>
+  
+  <article class="comment comment-site" style="--depth: 0">
+    <div class="comment-body">
+      
+      <p class="comment-meta">
+        <span class="comment-avatar">
+          
+          <img src="/assets/avatars/identicon-6dfd7c3a6aea0e7268287ef992cad656.svg" alt="" loading="lazy" width="24" height="24">
+          
+        </span>
+        <span class="comment-name">SteveT - not the same as the other commenter</span>
+        
+        
+        
+        
+        
+        <time datetime="2026-11-25T15:40:54.000-05:00">Nov 25, 2026</time>
+      </p>
+      
+      
+      <div class="comment-content"><p>It isn't a question of how often I want to ask about Taiwan. The real question is how much of my usage is affected by the controls and limitations and is it giving me the best answer or a biased answer.</p>
+</div>
+      
+      
+    </div>
+  </article>
+  
+  </details>
+
+  
+  
+  <script>
+  (function () {
+    document.querySelectorAll('.comment-content.is-clamped').forEach(function (body) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'comment-expand';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Show more';
+      body.after(btn);
+      btn.addEventListener('click', function () {
+        var body = btn.previousElementSibling;
+        if (!body) return;
+        var open = body.classList.toggle('is-expanded');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'Show less' : 'Show more';
+      });
+    });
+  })();
+  </script>
+</section>
+
+
+<h2 id="join-heading">Join the conversation</h2>
+<section aria-labelledby="join-heading" class="join">
+  <ul class="convo-menu">
+    
+    <li class="menu-link"><a href="mailto:&#109;&#105;&#99;&#104;&#97;&#101;&#108;&#64;&#109;&#105;&#99;&#104;&#97;&#101;&#108;&#104;&#97;&#114;&#108;&#101;&#121;&#46;&#110;&#101;&#116;?subject=Re: LLM agents work for their parent companies, not for you">Respond via email</a></li>
+
+    
+    <li class="menu-form">
+      <details class="comment-form-wrap">
+        <summary>Leave a comment</summary>
+        <form class="comment-form" action="/comments/submit" method="post">
+          <p class="form-intro">Your email is never shown. It's only so I can reply, and comments are moderated before they appear.</p>
+          <label>
+            <span class="field-label">Name <span class="req" aria-hidden="true">*</span></span>
+            <input type="text" name="name" required maxlength="80" autocomplete="name">
+          </label>
+          <label>
+            <span class="field-label">Email <span class="form-hint">(optional, private)</span></span>
+            <input type="email" name="email" maxlength="120" autocomplete="email">
+          </label>
+          <label>
+            <span class="field-label">Website <span class="form-hint">(optional, sets your avatar from your h-card)</span></span>
+            <input type="url" name="website" maxlength="200" placeholder="https://your-site.example" autocomplete="url">
+          </label>
+          <p class="form-intro">Supports basic Markdown (bold, italic, links, lists, quotes). It's rendered to HTML once the comment is approved.</p>
+          <label>
+            <span class="field-label">Comment <span class="req" aria-hidden="true">*</span></span>
+            <textarea name="content" required rows="4" maxlength="4000"></textarea>
+          </label>
+          
+          <div class="hp-field" aria-hidden="true">
+            <label>Leave this field empty <input type="text" name="hp_url" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <input type="hidden" name="slug" value="llm-agents-work-for-their-parent-companies-not-for-you">
+          <input type="hidden" name="target" value="https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/">
+          <input type="hidden" name="rendered_at" value="2026-11-01T08:02:00.000-05:00">
+          <button type="submit">Post comment</button>
+        </form>
+
+        
+        <div class="comment-signin">
+          <p class="signin-or"><span>or comment as yourself</span></p>
+          <p class="form-intro">Have your own website? Sign in with it via <a href="https://indieauth.net" rel="noopener noreferrer">IndieAuth</a> and your name and avatar are pulled from your h-card. Nothing to fill in.</p>
+          <form class="comment-form signin-form" action="/comments/auth/start" method="get">
+            <label>
+              <span class="field-label">Website</span>
+              <input type="url" name="me" required maxlength="200" placeholder="https://your-site.example" autocomplete="url">
+            </label>
+            <input type="hidden" name="return" value="https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/">
+            <button type="submit">
+              <svg class="sig-ico" viewBox="0 0 24 24" width="0.95em" height="0.95em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+              Sign in with your website
+            </button>
+          </form>
+        </div>
+
+        
+        <script>
+        (function () {
+          var wrap = document.currentScript.closest('.comment-form-wrap');
+          if (!wrap) return;
+          // Deferred until the form is actually opened. Firing on page load put a
+          // round trip to the comments receiver in every visitor's critical path,
+          // to answer a question that's "no" for almost all of them.
+          var asked = false;
+          function hydrate() {
+            if (asked) return;
+            asked = true;
+            fetch('/comments/whoami', { credentials: 'same-origin' })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (d) {
+                if (!d || !d.signedIn) return;
+                var signin = wrap.querySelector('.comment-signin');
+                if (signin) signin.hidden = true;
+                var form = wrap.querySelector('.comment-form:not(.signin-form)');
+                if (!form) return;
+                ['name', 'email', 'website'].forEach(function (n) {
+                  var el = form.querySelector('[name="' + n + '"]');
+                  if (!el) return;
+                  el.required = false;
+                  var label = el.closest('label');
+                  if (label) label.hidden = true;
+                });
+                var who = document.createElement('p');
+                who.className = 'form-intro signed-in-as';
+                who.append('Commenting as ');
+                var strong = document.createElement('strong');
+                strong.textContent = d.name || d.me;
+                who.append(strong, '. ');
+                var out = document.createElement('button');
+                out.type = 'button';
+                out.className = 'sign-out';
+                out.textContent = 'Not you? Sign out';
+                out.addEventListener('click', function () {
+                  fetch('/comments/auth/signout', { method: 'POST', credentials: 'same-origin' })
+                    .then(function () { location.reload(); });
+                });
+                who.append(out);
+                form.insertBefore(who, form.firstChild);
+              })
+              .catch(function () {});
+          }
+          wrap.addEventListener('toggle', function () { if (wrap.open) hydrate(); });
+          // Returning from the sign-in round trip: open the form, which fires
+          // `toggle` and hydrates. Called directly too, in case it was already open.
+          if (/[?&]signin=ok\b/.test(location.search)) { wrap.open = true; hydrate(); }
+        })();
+        </script>
+      </details>
+    </li>
+
+    <li class="menu-form">
+      <details class="wm-send">
+        <summary>Send me a webmention</summary>
+        <form action="https://michaelharley.net/webmention" method="post" class="wm-send-form">
+          <p class="form-intro">Written a response on your own site? Paste the URL and I'll display it alongside the others once I verify it links back.</p>
+          <label>
+            <span class="field-label">Your post URL <span class="req" aria-hidden="true">*</span></span>
+            <input type="url" name="source" required placeholder="https://example.com/my-response">
+          </label>
+          <input type="hidden" name="target" value="https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/">
+          <button type="submit">Send webmention</button>
+        </form>
+      </details>
+    </li>
+  </ul>
+</section>
+
+
+
+  
+</main>
+
+<footer>
+  <p>&copy; Michael Harley. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>.</p>
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href="/subscribe/"><svg width="1em" height="1em" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="256" height="256" rx="55" ry="55" fill="#f26522"/><circle cx="68" cy="189" r="24" fill="#fff"/><path d="M160 213h-34a82 82 0 0 0-82-82V97a116 116 0 0 1 116 116z" fill="#fff"/><path d="M224 213h-34a150 150 0 0 0-150-150V29a184 184 0 0 1 184 184z" fill="#fff"/></svg> Subscribe</a></li>
+      <li><a href="/colophon/">Colophon</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+  </nav>
+  
+  <nav aria-label="IndieWeb Webring">
+    <ul>
+      <li><a rel="prev" href="https://xn--sr8hvo.ws/previous">Previous site</a></li>
+      <li><a href="https://xn--sr8hvo.ws/">IndieWeb Webring</a></li>
+      <li><a rel="next" href="https://xn--sr8hvo.ws/next">Next site</a></li>
+    </ul>
+  </nav>
+  
+  <div class="button-wall">
+    <img src="/assets/images/buttons/debian-powered.gif" width="88" height="31" alt="" loading="lazy">
+    <img src="/assets/images/buttons/firefox.gif" width="88" height="31" alt="" loading="lazy">
+    <img src="/assets/images/buttons/internetarchive.gif" width="88" height="31" alt="" loading="lazy">
+    <img src="/assets/images/buttons/ublock-origin.webp" width="88" height="31" alt="" loading="lazy">
+    <img src="/assets/images/buttons/fediverse.png" width="88" height="31" alt="" loading="lazy">
+    <img src="/assets/images/buttons/right-to-repair.gif" width="88" height="31" alt="" loading="lazy">
+    <img src="/assets/images/buttons/home-assistant.gif" width="88" height="31" alt="" loading="lazy">
+    <img src="/assets/images/buttons/proxmox.gif" width="88" height="31" alt="" loading="lazy">
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/buttons/team-fortress-still.png"><img src="/assets/images/buttons/team-fortress.gif" width="88" height="31" alt="" loading="lazy" data-motion-src="/assets/images/buttons/team-fortress.gif" data-motion-still="/assets/images/buttons/team-fortress-still.png"></picture>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/buttons/amd-still.png"><img src="/assets/images/buttons/amd.gif" width="85" height="30" alt="" loading="lazy" data-motion-src="/assets/images/buttons/amd.gif" data-motion-still="/assets/images/buttons/amd-still.png"></picture>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/buttons/quakeworldnow-still.png"><img src="/assets/images/buttons/quakeworldnow.gif" width="88" height="31" alt="" loading="lazy" data-motion-src="/assets/images/buttons/quakeworldnow.gif" data-motion-still="/assets/images/buttons/quakeworldnow-still.png"></picture>
+    <img src="/assets/images/buttons/made-with-11ty.gif" width="88" height="31" alt="" loading="lazy">
+    <img src="/assets/images/buttons/piracy.gif" width="88" height="31" alt="" loading="lazy">
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/buttons/catscape-still.png"><img src="/assets/images/buttons/catscape.gif" width="88" height="31" alt="" loading="lazy" data-motion-src="/assets/images/buttons/catscape.gif" data-motion-still="/assets/images/buttons/catscape-still.png"></picture>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/buttons/button-devils-still.png"><img src="/assets/images/buttons/button-devils.gif" width="88" height="31" alt="" loading="lazy" data-motion-src="/assets/images/buttons/button-devils.gif" data-motion-still="/assets/images/buttons/button-devils-still.png"></picture>
+  </div>
+  
+  
+  <p class="hit-counter">You are visitor <data value="61100">#061100</data></p>
+  
+  
+  
+  <p class="last-caller">Last caller from: Canada</p>
+  
+</footer>
+
+
+    <script>
+    document.querySelectorAll('pre').forEach(pre => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.setAttribute('aria-label', 'Copy code');
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      btn.addEventListener('click', () => {
+        const code = pre.querySelector('code');
+        navigator.clipboard.writeText(code ? code.textContent : pre.textContent);
+        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+        // The check icon is the only success cue a sighted user gets; relabel
+        // so the button announces the same thing to a screen reader.
+        btn.setAttribute('aria-label', 'Copied!');
+        setTimeout(() => {
+          btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+          btn.setAttribute('aria-label', 'Copy code');
+        }, 1500);
+      });
+      pre.appendChild(btn);
+    });
+    </script>
+    <script>
+    /* Footnote tooltip-on-hover: set `title` on each .footnote-ref
+       from its matching .footnote-item text. */
+    document.querySelectorAll('.footnote-ref a').forEach(ref => {
+      const href = ref.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      const target = document.getElementById(href.slice(1));
+      if (!target) return;
+      const clone = target.cloneNode(true);
+      clone.querySelectorAll('.footnote-backref').forEach(b => b.remove());
+      const text = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      if (text) ref.setAttribute('title', text);
+    });
+    </script>
+    <script>
+    // Click a photo to enlarge it. The dialog is built here rather than sitting
+    // in the markup, as the header's controls are, so a text browser or a JS-off
+    // reader never meets a close button for a dialog that cannot open.
+    (function() {
+      var dialog = document.createElement('dialog');
+      if (!dialog.showModal) return;
+      dialog.className = 'lightbox';
+      dialog.setAttribute('aria-label', 'Enlarged image');
+      dialog.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close">&times;</button><img alt="">';
+      document.body.appendChild(dialog);
+
+      var dialogImg = dialog.querySelector('img');
+      var closeBtn = dialog.querySelector('.lightbox-close');
+
+      function getLargestSrc(picture) {
+        var source = picture.querySelector('source[type="image/webp"]');
+        if (source) {
+          var srcset = source.getAttribute('srcset');
+          var parts = srcset.split(',');
+          var last = parts[parts.length - 1].trim();
+          return last.split(' ')[0];
+        }
+        return picture.querySelector('img').src;
+      }
+
+      document.addEventListener('click', function(e) {
+        var img = e.target;
+        if (img.tagName !== 'IMG') return;
+
+        var picture = img.closest('picture');
+        if (!picture) return;
+
+        if (picture.closest('a') || picture.closest('.book-poster') || picture.closest('.work-poster')) return;
+
+        dialogImg.src = getLargestSrc(picture);
+        dialogImg.alt = img.alt;
+        dialog.showModal();
+      });
+
+      closeBtn.addEventListener('click', function() {
+        dialog.close();
+      });
+
+      dialog.addEventListener('click', function(e) {
+        if (e.target === dialog) {
+          dialog.close();
+        }
+      });
+    })();
+    </script>
+    <script>
+    document.querySelectorAll('.wm-send-form').forEach(function(form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        var originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+
+        fetch(form.action, {
+          method: 'POST',
+          body: new URLSearchParams(new FormData(form))
+        }).then(function(res) {
+          return res.json().catch(function() { return {}; }).then(function(data) {
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        }).then(function(result) {
+          var status = document.createElement('p');
+          status.className = 'wm-send-status';
+          status.setAttribute('role', 'status');
+          if (result.ok && result.data.status === 'queued') {
+            status.classList.add('wm-send-success');
+            status.innerHTML = '<strong>[OK]</strong> Webmention queued. It\'ll appear here once I verify your source links back.';
+          } else {
+            status.classList.add('wm-send-error');
+            var msg = (result.data && (result.data.summary || result.data.error)) || ('HTTP ' + result.status);
+            status.innerHTML = '<strong>[ERR]</strong> ' + msg;
+          }
+          form.replaceWith(status);
+        }).catch(function() {
+          btn.disabled = false;
+          btn.textContent = originalText;
+          var existing = form.querySelector('.wm-send-status');
+          if (existing) existing.remove();
+          var err = document.createElement('p');
+          err.className = 'wm-send-status wm-send-error';
+          err.setAttribute('role', 'status');
+          err.innerHTML = '<strong>[ERR]</strong> Network error. Try again.';
+          form.appendChild(err);
+        });
+      });
+    });
+    </script>
+    <script>
+    // Like button — optimistic +1, POST to the receiver. The persisted count
+    // is baked on the next build; this just reflects the click instantly.
+    // localStorage stops a casual double-tap; the server dedupes for real.
+    document.querySelectorAll('.like-btn').forEach(function(btn) {
+      var slug = btn.dataset.slug;
+      var key = 'liked:' + slug;
+      var labelEl = btn.querySelector('.like-label');
+      if (localStorage.getItem(key)) {
+        btn.setAttribute('aria-pressed', 'true');
+        if (labelEl) labelEl.textContent = 'liked';
+      }
+      btn.addEventListener('click', function() {
+        if (btn.getAttribute('aria-pressed') === 'true') return;
+        btn.setAttribute('aria-pressed', 'true');
+        if (labelEl) labelEl.textContent = 'liked';
+        localStorage.setItem(key, '1');
+        // Your like becomes a face in the likes facepile on the next rebuild.
+        fetch('/comments/like', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug: slug, url: btn.dataset.url })
+        }).catch(function() { /* recorded server-side; reconciles on rebuild */ });
+      });
+    });
+
+    // Poll — posts the vote and redraws the tally in place, instead of leaving
+    // the voter on the receiver's JSON reply (still what happens with JS off).
+    // Optimistic like the like button: the receiver's reply counts only the
+    // site's ballot box, so the voter's picks are added to the baked total,
+    // which already includes Mastodon. localStorage keeps a reload from offering
+    // the vote again; the server dedupes for real.
+    document.querySelectorAll('form[data-poll-slug]').forEach(function(form) {
+      var slug = form.dataset.pollSlug;
+      var key = 'voted:' + slug;
+      var fieldset = form.querySelector('fieldset');
+      var button = form.querySelector('button[type="submit"]');
+      var status = document.createElement('p');
+      status.setAttribute('role', 'status');
+      form.appendChild(status);
+
+      function lock(message) {
+        fieldset.disabled = true;
+        if (button) button.hidden = true;
+        status.textContent = message;
+      }
+      function redraw(picks) {
+        var voters = Number(form.dataset.pollVoters) + 1;
+        form.querySelectorAll('.poll-option').forEach(function(li, i) {
+          var n = Number(li.dataset.pollVotes) + (picks.indexOf(i) === -1 ? 0 : 1);
+          var pct = Math.round((n / voters) * 100);
+          li.style.setProperty('--poll-share', pct + '%');
+          var result = li.querySelector('.poll-result');
+          if (!result) {
+            result = document.createElement('span');
+            result.className = 'poll-result';
+            li.appendChild(result);
+          }
+          result.textContent = n + (n === 1 ? ' vote, ' : ' votes, ') + pct + '%';
+        });
+        var count = form.parentNode.querySelector('[data-poll-count]');
+        if (count) count.textContent = voters + (voters === 1 ? ' person has' : ' people have') + ' voted so far.';
+      }
+
+      if (localStorage.getItem(key)) lock('You have voted in this poll.');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var picks = [];
+        form.querySelectorAll('input[name="options"]:checked').forEach(function(input) {
+          picks.push(Number(input.value));
+        });
+        if (!picks.length) { status.textContent = 'Pick an option first.'; return; }
+        fetch('/comments/poll-vote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug: slug, options: picks })
+        }).then(function(res) {
+          if (!res.ok) throw new Error(res.status);
+          localStorage.setItem(key, '1');
+          redraw(picks);
+          lock('Thanks, your vote is in.');
+        }).catch(function() {
+          status.textContent = 'Your vote did not go through. Try again.';
+        });
+      });
+    });
+
+    // Copy-to-clipboard buttons (e.g. the RSS feed URL on /subscribe/).
+    // The copy control is BUILT here, not shipped in the markup. A button whose
+    // only behaviour is JS reads as a dead "(BUTTON) Copy" in a text browser,
+    // and the clipboard check used to sit inside the click handler, so an
+    // unsupported browser got a button that did nothing. Each element carrying
+    // data-copy gets one inserted directly after it, which is the grid slot the
+    // contact rows and .sub-row already lay out. Same pattern as the code-block
+    // copy button above.
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      document.querySelectorAll('[data-copy]').forEach(function(el) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Copy';
+        if (el.dataset.copyLabel) btn.setAttribute('aria-label', el.dataset.copyLabel);
+        btn.addEventListener('click', function() {
+          navigator.clipboard.writeText(el.dataset.copy).then(function() {
+            btn.textContent = 'Copied!';
+            setTimeout(function() { btn.textContent = 'Copy'; }, 1500);
+          }).catch(function() {});
+        });
+        el.insertAdjacentElement('afterend', btn);
+      });
+    }
+
+    // Comment form — AJAX submit so the page reports moderation status inline.
+    // Excludes the IndieAuth sign-in form (.signin-form), which is a real GET
+    // navigation to the authorization endpoint, not an AJAX POST.
+    document.querySelectorAll('.comment-form:not(.signin-form)').forEach(function(form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        var originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Posting…';
+        fetch(form.action, {
+          method: 'POST',
+          body: new URLSearchParams(new FormData(form))
+        }).then(function(res) {
+          return res.json().catch(function() { return {}; }).then(function(data) {
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        }).then(function(result) {
+          var status = document.createElement('p');
+          status.className = 'wm-send-status';
+          status.setAttribute('role', 'status');
+          if (result.ok) {
+            status.classList.add('wm-send-success');
+            status.innerHTML = '<strong>[OK]</strong> Thanks! Your comment is in the moderation queue and will appear once approved.';
+            form.replaceWith(status);
+          } else {
+            status.classList.add('wm-send-error');
+            var msg = (result.data && (result.data.error || result.data.summary)) || ('HTTP ' + result.status);
+            status.innerHTML = '<strong>[ERR]</strong> ' + msg;
+            btn.disabled = false;
+            btn.textContent = originalText;
+            var prev = form.querySelector('.wm-send-status');
+            if (prev) prev.remove();
+            form.appendChild(status);
+          }
+        }).catch(function() {
+          btn.disabled = false;
+          btn.textContent = originalText;
+          var prev = form.querySelector('.wm-send-status');
+          if (prev) prev.remove();
+          var err = document.createElement('p');
+          err.className = 'wm-send-status wm-send-error';
+          err.setAttribute('role', 'status');
+          err.innerHTML = '<strong>[ERR]</strong> Network error. Try again.';
+          form.appendChild(err);
+        });
+      });
+    });
+    </script>
+    
+    <script>
+    (function () {
+      var code = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a';
+      var keys = [];
+      window.addEventListener('keydown', function (e) {
+        var t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        if (!e.key) return;
+        keys.push(e.key.length === 1 ? e.key.toLowerCase() : e.key);
+        if (keys.length > 10) keys.shift();
+        if (keys.join(' ') !== code) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        keys = [];
+        var root = document.documentElement;
+        if (root.hasAttribute('data-sysop')) return;
+        root.setAttribute('data-sysop', '');
+        var notice = document.createElement('p');
+        notice.className = 'sysop-notice';
+        notice.setAttribute('role', 'status');
+        notice.textContent = '>> SYSOP MODE ENABLED. 30 extra lives.';
+        var skip = document.querySelector('.skip-link');
+        if (skip) skip.after(notice); else document.body.prepend(notice);
+      }, true);
+    })();
+    </script>
+    
+    <script>
+      console.log(
+        '%c CONNECT 14400 %c\n\n  Welcome to the board, caller #61100.\n  sysop: michael . est. 2012\n\n  Poking around? /humans.txt and /colophon/ have the parts list.\n',
+        'background:#39c5cf;color:#0d1117;font:bold 12px monospace;padding:2px 6px',
+        'font:12px monospace'
+      );
+    </script>
+  </body>
+</html>
